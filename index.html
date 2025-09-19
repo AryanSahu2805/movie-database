@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Database</title>
+</head>
+<body>
+  <h1>Movie Database</h1>
+  <pre id="output"></pre>
+
+  <script>
+    // Movie constructor
+    function Movie(title, duration, stars, rating, viewed) {
+      this.title = title;
+      this.duration = duration; // in minutes
+      this.stars = stars;
+      this.rating = rating; // scale 0–5
+      this.viewed = viewed;
+
+      this.isShortFilm = function () {
+        return this.duration < 40;
+      };
+
+      this.criticsPick = function () {
+        return this.rating > 4 && this.viewed === false;
+      };
+    }
+
+    // Array of movies
+    let movies = [
+      new Movie("Wallace & Gromit: A Close Shave", 30, ["Peter Sallis"], 4.5, false),
+      new Movie("Inception", 148, ["Leonardo DiCaprio", "Elliot Page"], 4.8, true),
+      new Movie("The Lunchbox", 105, ["Irrfan Khan", "Nimrat Kaur"], 4.2, false),
+      new Movie("Piper", 6, ["Pixar Animation"], 4.7, false),
+      new Movie("Kung Fury", 31, ["David Sandberg"], 3.8, true)
+    ];
+
+    // Print results
+    let output = "";
+    movies.forEach((movie) => {
+      output += `🎬 ${movie.title}\n`;
+      output += `   Short Film? ${movie.isShortFilm()}\n`;
+      output += `   Critics' Pick? ${movie.criticsPick()}\n`;
+      output += "---------------------------\n";
+    });
+
+    document.getElementById("output").textContent = output;
+  </script>
+</body>
+</html>
